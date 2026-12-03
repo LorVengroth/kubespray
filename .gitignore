@@ -1,0 +1,50 @@
+# Kubespray
+/source/
+
+# Generated files
+/backups/
+/logs/
+*.log
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+/terraform/terraform.tfvars
+/terraform/terraform.tfvars.json
+
+# Credentials
+credentials/
+adc.json
+.env
+.env.*
+*.pem
+*.key
+
+# SSH
+.ssh/
+id_rsa
+id_ed25519
+lorvengroth_gcpkey
+
+# Kubernetes
+.kube/
+*.kubeconfig
+admin.conf
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep required files
+!.terraform.lock.hcl
+!terraform.tfvars.example

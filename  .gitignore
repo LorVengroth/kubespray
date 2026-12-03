@@ -1,0 +1,75 @@
+
+# ==========================================
+# 1. Kubespray Source
+# ==========================================
+/source/
+
+# ==========================================
+# 2. Generated Files and Backups
+# ==========================================
+/backups/
+/logs/
+*.log
+
+# ==========================================
+# 3. Terraform
+# ==========================================
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Keep Terraform provider lock file
+!.terraform.lock.hcl
+
+# ==========================================
+# 4. Terraform Private Configuration
+# ==========================================
+/terraform/terraform.tfvars
+/terraform/terraform.tfvars.json
+
+# Keep example configuration
+!terraform.tfvars.example
+
+# ==========================================
+# 5. Credentials and Secrets
+# ==========================================
+credentials/
+adc.json
+.env
+.env.*
+*.pem
+*.key
+
+# ==========================================
+# 6. SSH Keys
+# ==========================================
+.ssh/
+id_rsa
+id_ed25519
+lorvengroth_gcpkey
+
+# ==========================================
+# 7. Kubernetes Credentials
+# ==========================================
+.kube/
+*.kubeconfig
+admin.conf
+
+# ==========================================
+# 8. Python Virtual Environment
+# ==========================================
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# ==========================================
+# 9. IDE and Operating System
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
