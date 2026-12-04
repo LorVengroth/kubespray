@@ -326,5 +326,5 @@ ok "Node IP addresses are available."
 
 section "INFRASTRUCTURE PROVISIONING COMPLETED"
 
-echo "Ready for Part 5 - Configure SSH & Networking."
+echo "Ready for Part 4 - Configure SSH & Networking."
 echo ""
