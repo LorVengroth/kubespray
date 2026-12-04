@@ -9,7 +9,10 @@ set -Eeuo pipefail
 chmod +x "${BASH_SOURCE[0]}"
 
 REPO="https://github.com/kubernetes-sigs/kubespray.git"
-DIR="$HOME/kubespray"
+
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+DIR="$PROJECT_DIR/source"
 LOG=$(mktemp /tmp/kubespray-installation.XXXXXX)
 
 # ==========================================
