@@ -240,6 +240,47 @@ run terraform init -input=false -no-color
 ok "Terraform initialized successfully."
 ok "Google provider installed successfully."
 
+
+# ==========================================
+# PREPARE SSH KEY
+# ==========================================
+
+echo "Checking SSH key..."
+
+SSH_KEY="$HOME/.ssh/lorvengroth_gcpkey"
+
+mkdir -p "$HOME/.ssh"
+chmod 700 "$HOME/.ssh"
+
+if [[ ! -f "$SSH_KEY" && ! -f "$SSH_KEY.pub" ]]; then
+
+    ssh-keygen -t ed25519 \
+        -f "$SSH_KEY" \
+        -N "" \
+        -C "kubespray-gcp"
+
+    echo "[OK] SSH key generated successfully."
+
+elif [[ -f "$SSH_KEY" && ! -f "$SSH_KEY.pub" ]]; then
+
+    ssh-keygen -y -f "$SSH_KEY" > "$SSH_KEY.pub"
+
+    echo "[OK] SSH public key restored."
+
+elif [[ ! -f "$SSH_KEY" ]]; then
+
+    echo "[ERROR] SSH private key is missing."
+    exit 1
+
+else
+
+    echo "[OK] SSH key already exists."
+
+fi
+
+chmod 600 "$SSH_KEY"
+chmod 644 "$SSH_KEY.pub"
+
 # ==========================================
 # Step 10: Validate Configuration
 # ==========================================
@@ -253,6 +294,33 @@ ok "Terraform configuration is valid."
 # ==========================================
 # Step 11: Test GCP Connection
 # ==========================================
+
+# ==========================================
+# DETECT CONTROL NODE PUBLIC IP
+# ==========================================
+
+echo "Detecting Control Node public IP..."
+
+if [[ -z "${TF_VAR_control_node_ip:-}" ]]; then
+
+    CONTROL_NODE_IP=$(curl -4fsS \
+        --connect-timeout 10 \
+        --max-time 20 \
+        https://api.ipify.org) || {
+        echo "[ERROR] Unable to detect public IP."
+        exit 1
+    }
+
+    export TF_VAR_control_node_ip="$CONTROL_NODE_IP"
+
+fi
+
+if [[ ! "$TF_VAR_control_node_ip" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
+    echo "[ERROR] Invalid Control Node IPv4 address."
+    exit 1
+fi
+
+echo "[OK] Control Node IP: $TF_VAR_control_node_ip"
 
 section "STEP 11 - TEST GCP CONNECTION"
 

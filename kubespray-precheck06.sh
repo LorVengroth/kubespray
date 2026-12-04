@@ -373,7 +373,7 @@ else
     section "PRE-DEPLOYMENT TESTING COMPLETED"
 
     echo "All custom pre-deployment checks passed."
-    echo "Ready for Part 8 - Deploy Kubernetes Cluster."
+    echo "Ready for Part 7 - Deploy Kubernetes Cluster."
 
     exit 0
 
