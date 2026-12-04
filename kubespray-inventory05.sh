@@ -388,5 +388,5 @@ ok "Inventory validation completed."
 
 section "KUBESPRAY INVENTORY CONFIGURATION COMPLETED"
 
-echo "Ready for Part 7 - Pre-deployment Testing."
+echo "Ready for Part 6 - Pre-deployment Testing."
 echo ""
